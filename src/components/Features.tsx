@@ -128,7 +128,9 @@ export function Trust() {
     <section id="security" className="py-32 border-t border-white/5 bg-surface relative">
       <div className="max-w-[1000px] mx-auto px-5 sm:px-10 text-center">
         
-        <div className="w-16 h-16 bg-white/5 border border-white/10 rounded-2xl flex items-center justify-center mx-auto mb-8">
+        <div className="w-20 h-20 bg-white/5 border border-white/10 rounded-full flex items-center justify-center mx-auto mb-10 relative">
+          <div className="absolute inset-0 border border-white/20 rounded-full animate-[spin_10s_linear_infinite]" />
+          <div className="absolute inset-2 border border-white/10 rounded-full animate-[spin_15s_linear_infinite_reverse]" />
           <Lock size={32} className="text-white" />
         </div>
         
@@ -136,24 +138,23 @@ export function Trust() {
           Immutable audit trails.
         </h2>
         <p className="text-xl text-text-muted font-medium mb-16 max-w-2xl mx-auto">
-          Every action—from the initial flag to the final sign-off—is cryptographically hashed and logged. The record cannot be altered, ensuring full compliance with ISO and FDA standards.
+          Every action is cryptographically signed and logged. The record cannot be altered, ensuring full compliance with ISO and FDA standards without exposing raw complex data to your users.
         </p>
 
-        <div className="max-w-2xl mx-auto text-left">
-          <div className="glass rounded-2xl p-6 sm:p-10 font-mono text-sm border-l-4 border-l-white">
-            <div className="flex items-center gap-3 text-white mb-4">
-              <FileCheck2 size={18} />
-              <span className="font-semibold">SYSTEM_LOG_ENTRY</span>
+        <div className="max-w-xl mx-auto text-left">
+          <div className="glass rounded-2xl p-8 flex items-center gap-6">
+            <div className="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center shrink-0 border border-white/10">
+              <FileCheck2 size={24} className="text-white" />
             </div>
-            <div className="space-y-3 text-text-muted">
-              <div><span className="text-white/50">TIMESTAMP:</span> 2026-10-24T08:14:22Z</div>
-              <div><span className="text-white/50">ACTOR:</span> ID_49201 (Team Lead)</div>
-              <div><span className="text-white/50">ACTION:</span> SEVERITY_UPDATED</div>
-              <div><span className="text-white/50">PREVIOUS:</span> LOW</div>
-              <div><span className="text-white/50">NEW:</span> CRITICAL</div>
-              <div className="pt-4 border-t border-white/5 text-xs break-all">
-                <span className="text-white/30">HASH:</span> e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+            <div>
+              <div className="text-white font-medium text-lg mb-1 tracking-tight">Record Sealed & Verified</div>
+              <div className="text-text-muted text-sm font-medium">
+                Cryptographically locked at 08:14 UTC.
               </div>
+            </div>
+            <div className="ml-auto flex items-center gap-2">
+              <div className="w-2 h-2 rounded-full bg-green-400 shadow-[0_0_10px_rgba(74,222,128,0.5)]" />
+              <span className="text-xs font-bold tracking-widest uppercase text-white/50">Valid</span>
             </div>
           </div>
         </div>
