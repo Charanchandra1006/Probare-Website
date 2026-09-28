@@ -10,14 +10,17 @@ import { Download } from './components/Download';
 import { FAQ } from './components/FAQ';
 import { Footer } from './components/Footer';
 import { Reveal } from './components/Reveal';
-import OceanBackground from './components/fft-ocean';
+import OceanBackground from './components/fft-ocean/index';
 
 function App() {
   return (
     <div className="min-h-screen flex flex-col bg-bg selection:bg-white/20 selection:text-white relative z-0">
       
       {/* WebGPU Particle Ocean Background */}
-      <div className="fixed inset-0 z-[-2] pointer-events-none opacity-40 mix-blend-screen">
+      <div 
+        className="fixed inset-0 z-[-2] pointer-events-none opacity-50 mix-blend-screen"
+        style={{ maskImage: 'linear-gradient(to bottom, transparent, black 20%, black 80%, transparent)' }}
+      >
         <OceanBackground />
       </div>
 
