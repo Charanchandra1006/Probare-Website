@@ -10,16 +10,21 @@ import { Download } from './components/Download';
 import { FAQ } from './components/FAQ';
 import { Footer } from './components/Footer';
 import { Reveal } from './components/Reveal';
+import OceanBackground from './components/fft-ocean';
 
 function App() {
   return (
     <div className="min-h-screen flex flex-col bg-bg selection:bg-white/20 selection:text-white relative z-0">
       
+      {/* WebGPU Particle Ocean Background */}
+      <div className="fixed inset-0 z-[-2] pointer-events-none opacity-40 mix-blend-screen">
+        <OceanBackground />
+      </div>
+
       {/* Global Ambient 3D Background */}
       <div className="fixed inset-0 z-[-1] overflow-hidden pointer-events-none">
-        <div className="ambient-orb ambient-orb-1" />
-        <div className="ambient-orb ambient-orb-2" />
-        <div className="perspective-grid" />
+        <div className="ambient-orb ambient-orb-1 opacity-50" />
+        <div className="ambient-orb ambient-orb-2 opacity-50" />
       </div>
 
       {/* Grain / Noise Filter Overlay */}

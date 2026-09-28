@@ -1,7 +1,20 @@
-import react from '@vitejs/plugin-react'
-import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react';
+import { defineConfig, type Plugin } from 'vite';
 
-// https://vite.dev/config/
+function wgslPlugin(): Plugin {
+  return {
+    name: 'vite-plugin-wgsl',
+    transform(code, id) {
+      if (id.endsWith('.wgsl')) {
+        return {
+          code: `export default ${JSON.stringify(code)};`,
+          map: null
+        };
+      }
+    }
+  };
+}
+
 export default defineConfig({
-  plugins: [react()],
-})
+  plugins: [react(), wgslPlugin()],
+});
