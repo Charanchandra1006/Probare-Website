@@ -1,30 +1,30 @@
 @import "tailwindcss";
 
 @theme {
-  --color-bg: #030303;
-  --color-surface: #0a0a0a;
-  --color-surface-elevated: #111111;
-  --color-border: #1a1a1a;
-  --color-border-subtle: #111111;
+  --color-bg: #ffffff;
+  --color-surface: #f8fafc;
+  --color-surface-elevated: #ffffff;
+  --color-border: #e2e8f0;
+  --color-border-subtle: #f1f5f9;
   
-  --color-text-main: #ffffff;
-  --color-text-muted: #888888;
-  --color-text-subtle: #444444;
+  --color-text-main: #020617; /* Dark navy from logo */
+  --color-text-muted: #475569;
+  --color-text-subtle: #94a3b8;
   
-  --color-accent: #2dd4bf; /* Teal */
-  --color-accent-dim: rgba(45, 212, 191, 0.1);
+  --color-accent: #14b8a6; /* Teal from logo */
+  --color-accent-dim: rgba(20, 184, 166, 0.1);
 
   --font-display: "Bricolage Grotesque Variable", sans-serif;
   --font-body: "Onest Variable", sans-serif;
   
-  --shadow-glow: 0 0 80px -20px rgba(255, 255, 255, 0.15);
-  --shadow-glass: inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+  --shadow-glow: 0 0 80px -20px rgba(20, 184, 166, 0.15);
+  --shadow-glass: inset 0 1px 0 0 rgba(255, 255, 255, 0.5);
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #030303;
+    background-color: var(--color-bg);
   }
   
   body {
@@ -59,7 +59,7 @@
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #030303;
+  background: var(--color-bg);
 }
 ::-webkit-scrollbar-thumb {
   background: #222222;
@@ -71,11 +71,11 @@
 
 /* Utilities for glass effects */
 .glass {
-  @apply bg-surface/50 backdrop-blur-2xl border border-white/5 shadow-glass;
+  @apply bg-surface/80 backdrop-blur-2xl border border-black/5 shadow-glass;
 }
 
 .text-gradient {
-  @apply bg-clip-text text-transparent bg-gradient-to-b from-white via-white to-white/40;
+  @apply bg-clip-text text-transparent bg-gradient-to-b from-slate-900 via-slate-800 to-slate-500;
 }
 
 /* Global 3D & Noise Effects */
@@ -84,7 +84,7 @@
   inset: 0;
   z-index: 50;
   pointer-events: none;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.04'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.02'/%3E%3C/svg%3E");
 }
 
 .ambient-orb {
@@ -129,13 +129,13 @@
   right: 0;
   height: 50vh;
   background-image: 
-    linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px);
+    linear-gradient(to right, rgba(0,0,0,0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0,0,0,0.05) 1px, transparent 1px);
   background-size: 50px 50px;
   transform: perspective(500px) rotateX(60deg) translateY(100px) translateZ(-200px);
   transform-origin: bottom center;
-  mask-image: linear-gradient(to top, black, transparent);
-  -webkit-mask-image: linear-gradient(to top, black, transparent);
+  mask-image: linear-gradient(to top, white, transparent);
+  -webkit-mask-image: linear-gradient(to top, white, transparent);
 }
 
 .perspective-app {
