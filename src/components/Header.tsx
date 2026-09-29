@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
 import { siteConfig } from '../../site.config';
+import { LogoIcon } from './Logo';
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
@@ -28,7 +29,8 @@ export function Header() {
         
         {/* Brand */}
         <div className="flex items-center gap-3 shrink-0">
-          <span className="text-xl font-display font-medium tracking-tight text-white">
+          <LogoIcon />
+          <span className="text-2xl font-display font-semibold tracking-tighter text-white lowercase">
             {siteConfig.productName}
           </span>
           {siteConfig.releaseStage === 'testing' && (

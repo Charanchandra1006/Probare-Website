@@ -1,5 +1,6 @@
 import { siteConfig } from '../../site.config';
 import { Beaker } from 'lucide-react';
+import { LogoIcon } from './Logo';
 
 export function Footer() {
   return (
@@ -8,8 +9,11 @@ export function Footer() {
         
         {/* Brand & Left Info */}
         <div className="md:col-span-5 flex flex-col items-start gap-4">
-          <div className="text-3xl font-display font-medium text-white tracking-tight">
-            {siteConfig.productName}
+          <div className="flex items-center gap-3 shrink-0">
+            <LogoIcon className="w-8 h-8" />
+            <span className="text-3xl font-display font-semibold tracking-tighter text-white lowercase">
+              {siteConfig.productName}
+            </span>
           </div>
           <p className="text-text-muted max-w-xs font-medium leading-relaxed">
             Every quality error, from first flag to lasting fix.

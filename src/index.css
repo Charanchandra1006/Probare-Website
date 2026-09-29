@@ -11,8 +11,8 @@
   --color-text-muted: #888888;
   --color-text-subtle: #444444;
   
-  --color-accent: #ffffff;
-  --color-accent-dim: rgba(255, 255, 255, 0.1);
+  --color-accent: #2dd4bf; /* Teal */
+  --color-accent-dim: rgba(45, 212, 191, 0.1);
 
   --font-display: "Bricolage Grotesque Variable", sans-serif;
   --font-body: "Onest Variable", sans-serif;

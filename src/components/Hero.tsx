@@ -22,6 +22,12 @@ export function Hero() {
       
       <div className="relative z-10 max-w-[1200px] mx-auto px-5 sm:px-10 w-full flex flex-col items-center text-center">
         
+        <div className="text-accent text-sm md:text-base font-bold tracking-[0.3em] uppercase mb-6 flex gap-3">
+          <span>Proactive.</span>
+          <span>Precise.</span>
+          <span>Quality.</span>
+        </div>
+
         <h1 className="text-gradient mb-10 max-w-[1000px] font-medium">
           Quality Control, <br /> Zero Compromise.
         </h1>
