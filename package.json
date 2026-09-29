@@ -15,6 +15,7 @@
     "@fontsource/bricolage-grotesque": "^5.3.0",
     "@fontsource/onest": "^5.3.1",
     "@tweakpane/core": "^2.0.5",
+    "@vercel/analytics": "^2.0.1",
     "clsx": "^2.1.1",
     "lucide-react": "^1.48.0",
     "react": "^19.2.8",

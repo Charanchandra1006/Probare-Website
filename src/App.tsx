@@ -1,3 +1,4 @@
+import { Analytics } from '@vercel/analytics/react';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { Problem } from './components/Problem';
@@ -49,6 +50,7 @@ function App() {
         <Reveal delay={100}><FAQ /></Reveal>
       </main>
       <Footer />
+      <Analytics />
     </div>
   );
 }
