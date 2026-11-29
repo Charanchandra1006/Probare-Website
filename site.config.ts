@@ -1,8 +1,8 @@
 export const siteConfig = {
   productName: "Probare",
   releaseStage: "testing",
-  downloadUrl: "https://github.com/AnumitaChoubey/Probare/releases/download/v1.0.0/QEMS.Desktop.Setup.0.0.0.exe",
-  version: "1.0.0",
+  downloadUrl: "https://github.com/AnumitaChoubey/Probare/releases/download/v1.0.1/QEMS.Desktop.Setup.0.0.0.exe",
+  version: "1.0.1",
   fileSizeMB: "120.0",
   sha256: "53b9c66b451d15b4acadf822bdd0c682b3bde9f3626c20de3992b57e490990d3",
   releaseDate: "Sep 24, 2026",
