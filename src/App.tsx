@@ -8,6 +8,7 @@ import { SLA } from './components/SLA';
 import { Roles } from './components/Roles';
 import { Trio, AIAssist, Insight, Trust } from './components/Features';
 import { Download } from './components/Download';
+import { WebApp } from './components/WebApp';
 import { FAQ } from './components/FAQ';
 import { Footer } from './components/Footer';
 import { Reveal } from './components/Reveal';
@@ -47,6 +48,7 @@ function App() {
         <Reveal delay={100}><Insight /></Reveal>
         <Reveal delay={100}><Trust /></Reveal>
         <Reveal delay={100}><Download /></Reveal>
+        <Reveal delay={100}><WebApp /></Reveal>
         <Reveal delay={100}><FAQ /></Reveal>
       </main>
       <Footer />

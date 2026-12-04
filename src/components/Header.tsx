@@ -45,6 +45,7 @@ export function Header() {
           <a href="#how-it-works" className="text-sm font-medium text-text-muted hover:text-white transition-colors">How it works</a>
           <a href="#offline" className="text-sm font-medium text-text-muted hover:text-white transition-colors">Offline</a>
           <a href="#security" className="text-sm font-medium text-text-muted hover:text-white transition-colors">Security</a>
+          <a href="#web-app" className="text-sm font-medium text-text-muted hover:text-white transition-colors">Web App</a>
         </nav>
 
         {/* Action & Mobile Toggle */}
@@ -80,6 +81,7 @@ export function Header() {
             <a href="#how-it-works" onClick={() => setMenuOpen(false)} className="text-white hover:text-text-muted transition-colors">How it works</a>
             <a href="#offline" onClick={() => setMenuOpen(false)} className="text-white hover:text-text-muted transition-colors">Offline</a>
             <a href="#security" onClick={() => setMenuOpen(false)} className="text-white hover:text-text-muted transition-colors">Security</a>
+            <a href="#web-app" onClick={() => setMenuOpen(false)} className="text-white hover:text-text-muted transition-colors">Web App</a>
             <a href="#release-notes" onClick={() => setMenuOpen(false)} className="text-white hover:text-text-muted transition-colors">Release notes</a>
           </nav>
           <div className="mt-auto pb-8">

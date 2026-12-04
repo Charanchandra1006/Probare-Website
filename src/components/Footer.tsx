@@ -41,6 +41,7 @@ export function Footer() {
           <div className="flex flex-col gap-4">
             <div className="text-xs font-medium tracking-widest uppercase text-white mb-2 border-b border-white/5 pb-2 inline-block">Resources</div>
             <a href={siteConfig.downloadUrl} className="text-text-muted font-medium hover:text-white transition-colors">Download</a>
+            <a href={siteConfig.webAppUrl} target="_blank" rel="noopener noreferrer" className="text-text-muted font-medium hover:text-white transition-colors">Web App</a>
             <a href="#release-notes" className="text-text-muted font-medium hover:text-white transition-colors">Release notes</a>
             <a href="#faq" className="text-text-muted font-medium hover:text-white transition-colors">FAQ</a>
           </div>
