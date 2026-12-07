@@ -17,8 +17,6 @@ import OceanBackground from './components/fft-ocean/index';
 function App() {
   return (
     <div className="min-h-screen flex flex-col bg-bg selection:bg-white/20 selection:text-white relative z-0">
-      
-      {/* WebGPU Particle Ocean Background */}
       <div 
         className="fixed inset-0 z-[-2] pointer-events-none opacity-50 mix-blend-screen"
         style={{ maskImage: 'linear-gradient(to bottom, transparent, black 20%, black 80%, transparent)' }}
@@ -26,13 +24,11 @@ function App() {
         <OceanBackground />
       </div>
 
-      {/* Global Ambient 3D Background */}
       <div className="fixed inset-0 z-[-1] overflow-hidden pointer-events-none">
         <div className="ambient-orb ambient-orb-1 opacity-50" />
         <div className="ambient-orb ambient-orb-2 opacity-50" />
       </div>
 
-      {/* Grain / Noise Filter Overlay */}
       <div className="bg-noise" />
 
       <Header />

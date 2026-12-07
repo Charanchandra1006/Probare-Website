@@ -11,7 +11,7 @@
   --color-text-muted: #888888;
   --color-text-subtle: #444444;
   
-  --color-accent: #2dd4bf; /* Teal */
+  --color-accent: #2dd4bf;
   --color-accent-dim: rgba(45, 212, 191, 0.1);
 
   --font-display: "Bricolage Grotesque Variable", sans-serif;
@@ -36,7 +36,6 @@
     @apply font-display tracking-tight text-balance;
   }
 
-  /* Typography utilities for premium feel */
   h1 {
     @apply text-6xl md:text-8xl lg:text-[120px] leading-[0.85] font-medium tracking-[-0.05em];
   }
@@ -54,7 +53,6 @@
   }
 }
 
-/* Custom Webkit Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
 }
@@ -69,7 +67,6 @@
   background: #444444;
 }
 
-/* Utilities for glass effects */
 .glass {
   @apply bg-surface/50 backdrop-blur-2xl border border-white/5 shadow-glass;
 }
@@ -78,7 +75,6 @@
   @apply bg-clip-text text-transparent bg-gradient-to-b from-white via-white to-white/40;
 }
 
-/* Global 3D & Noise Effects */
 .bg-noise {
   position: fixed;
   inset: 0;

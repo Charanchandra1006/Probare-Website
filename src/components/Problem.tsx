@@ -16,8 +16,6 @@ export function Problem() {
           </div>
           
           <div className="md:w-7/12 flex flex-col gap-6 w-full">
-            
-            {/* The old way */}
             <div className="glass rounded-2xl p-8 sm:p-10 relative overflow-hidden group">
               <div className="absolute top-0 right-0 p-8 opacity-10 transition-opacity group-hover:opacity-20">
                 <AlertTriangle size={80} />
@@ -34,7 +32,6 @@ export function Problem() {
               </div>
             </div>
 
-            {/* The Probare way */}
             <div className="glass rounded-2xl p-8 sm:p-10 relative overflow-hidden group">
               <div className="absolute top-0 right-0 w-full h-full bg-gradient-to-br from-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
               <div className="absolute top-0 right-0 p-8 opacity-10 transition-opacity group-hover:opacity-30">

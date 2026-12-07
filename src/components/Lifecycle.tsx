@@ -31,7 +31,6 @@ export function Lifecycle() {
     <section className="relative border-t border-white/5" ref={containerRef}>
       <div className="max-w-[1200px] mx-auto px-5 sm:px-10 flex flex-col md:flex-row relative">
         
-        {/* Sticky Left: The Mock App */}
         <div className="md:w-1/2 md:sticky md:top-0 h-auto md:h-screen pt-24 pb-12 flex flex-col justify-center">
           <div className="glass rounded-2xl p-6 sm:p-10 shadow-2xl relative overflow-hidden">
             <div className="absolute top-0 right-0 p-8 text-9xl font-display font-medium text-white/5 select-none pointer-events-none -translate-y-8 translate-x-8">
@@ -51,7 +50,6 @@ export function Lifecycle() {
           </div>
         </div>
 
-        {/* Scrolling Right: The Story */}
         <div className="md:w-1/2 py-12 md:py-[50vh] pl-0 md:pl-16 flex flex-col">
           {steps.map((step, idx) => (
             <div 

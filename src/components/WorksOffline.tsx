@@ -17,7 +17,6 @@ export function WorksOffline() {
           The factory floor has dead zones. Your software shouldn't. Log errors, review cases, and attach evidence entirely offline.
         </p>
 
-        {/* Interactive Element */}
         <div className="max-w-[600px] mx-auto glass rounded-2xl p-8 sm:p-12 relative overflow-hidden transition-all duration-700">
           
           <div className="flex justify-center mb-10">
@@ -37,7 +36,6 @@ export function WorksOffline() {
             </div>
           </div>
 
-          {/* The Mock UI Response */}
           <div className="text-left bg-surface rounded-xl border border-white/5 p-6 relative overflow-hidden">
             <div className="flex justify-between items-center mb-6">
               <div className="text-sm font-medium text-white">Save Findings</div>

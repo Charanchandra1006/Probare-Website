@@ -8,7 +8,6 @@ export function WebApp() {
 
       <div className="glass rounded-3xl p-8 sm:p-16 lg:p-20 relative z-10 overflow-hidden">
         <div className="flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-16">
-          {/* Left Copy */}
           <div className="lg:w-7/12 text-center lg:text-left">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/10 bg-white/5 text-xs font-medium tracking-widest uppercase text-accent mb-6">
               <Globe size={14} />
@@ -54,7 +53,6 @@ export function WebApp() {
             </div>
           </div>
 
-          {/* Right Browser Card Preview */}
           <div className="lg:w-5/12 w-full max-w-md">
             <div className="bg-surface rounded-2xl border border-white/10 overflow-hidden shadow-2xl">
               <div className="h-11 px-4 border-b border-white/5 bg-surface-elevated/60 flex items-center gap-3">

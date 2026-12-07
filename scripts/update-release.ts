@@ -6,7 +6,6 @@ import { fileURLToPath } from 'node:url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-// Get the installer path from arguments
 const installerPath = process.argv[2];
 
 if (!installerPath) {
@@ -22,21 +21,17 @@ if (!fs.existsSync(resolvedPath)) {
 }
 
 try {
-  // 1. Compute SHA-256
   const fileBuffer = fs.readFileSync(resolvedPath);
   const hashSum = crypto.createHash('sha256');
   hashSum.update(fileBuffer);
   const sha256 = hashSum.digest('hex');
 
-  // 2. Compute file size in MB
   const stats = fs.statSync(resolvedPath);
   const fileSizeMB = (stats.size / (1024 * 1024)).toFixed(1);
 
-  // 3. Get modification date
   const dateObj = new Date(stats.mtime);
   const releaseDate = dateObj.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
 
-  // Update site.config.ts
   const siteConfigPath = path.resolve(__dirname, '../site.config.ts');
   if (fs.existsSync(siteConfigPath)) {
     let siteConfigContent = fs.readFileSync(siteConfigPath, 'utf8');
@@ -60,7 +55,6 @@ try {
     console.error('site.config.ts not found');
   }
 
-  // Update releases.json
   const releasesPath = path.resolve(__dirname, '../releases.json');
   if (fs.existsSync(releasesPath)) {
     let releasesData = JSON.parse(fs.readFileSync(releasesPath, 'utf8'));

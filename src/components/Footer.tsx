@@ -6,8 +6,6 @@ export function Footer() {
   return (
     <footer className="bg-bg border-t border-white/5 py-16 px-5 sm:px-10">
       <div className="max-w-[1200px] mx-auto grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-4">
-        
-        {/* Brand & Left Info */}
         <div className="md:col-span-5 flex flex-col items-start gap-4">
           <div className="flex items-center gap-3 shrink-0">
             <LogoIcon className="w-8 h-8" />
@@ -28,7 +26,6 @@ export function Footer() {
           </div>
         </div>
         
-        {/* Links */}
         <div className="md:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-8">
           
           <div className="flex flex-col gap-4">
@@ -47,7 +44,6 @@ export function Footer() {
           </div>
 
           <div className="flex flex-col gap-4">
-            {/* Show only if config is present */}
             {(siteConfig.supportContact || siteConfig.privacyUrl || siteConfig.termsUrl) && (
               <div className="text-xs font-medium tracking-widest uppercase text-white mb-2 border-b border-white/5 pb-2 inline-block">Support & Legal</div>
             )}

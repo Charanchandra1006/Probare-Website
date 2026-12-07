@@ -4,7 +4,6 @@ export function SLA() {
   const [progress, setProgress] = useState(30);
   const sliderRef = useRef<HTMLDivElement>(null);
 
-  // Handle drag for the scrubber
   const handlePointerDown = (e: React.PointerEvent) => {
     e.currentTarget.setPointerCapture(e.pointerId);
     updateProgress(e.clientX);
@@ -25,7 +24,6 @@ export function SLA() {
     }
   };
 
-  // Status derived from progress
   const statusClass = progress < 50 ? 'bg-white' : progress < 80 ? 'bg-white/50 text-white' : 'bg-red-500 text-white';
   const barClass = progress < 50 ? 'bg-white/20' : progress < 80 ? 'bg-white/40' : 'bg-red-500/50';
   const handleClass = progress < 50 ? 'bg-white' : progress < 80 ? 'bg-white' : 'bg-red-500';
@@ -39,7 +37,6 @@ export function SLA() {
           Every stage has its own clock.
         </h2>
 
-        {/* SLA Interactive Timeline */}
         <div className="glass rounded-2xl p-8 sm:p-12 mb-12">
           
           <div className="flex flex-col sm:flex-row justify-between sm:items-center text-sm font-medium text-text-muted mb-8 gap-4">
@@ -47,26 +44,22 @@ export function SLA() {
             <span className={`px-4 py-1.5 rounded-full text-black text-center transition-colors duration-500 shadow-glow ${statusClass}`}>{statusLabel}</span>
           </div>
 
-          {/* Scrubber track */}
           <div 
             ref={sliderRef}
             className="h-6 bg-surface-elevated rounded-full border border-white/5 relative cursor-pointer touch-none"
             onPointerDown={handlePointerDown}
             onPointerMove={handlePointerMove}
           >
-            {/* The fill bar */}
             <div 
               className={`absolute top-0 left-0 bottom-0 rounded-full transition-colors duration-500 ${barClass}`}
               style={{ width: `${progress}%` }}
             />
-            {/* The scrubber handle */}
             <div 
               className={`absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-8 h-8 rounded-full border-4 border-surface shadow-glow transition-colors duration-500 ${handleClass}`}
               style={{ left: `${progress}%` }}
             />
           </div>
 
-          {/* The Escalation Display */}
           <div className="mt-12 p-6 rounded-xl bg-surface-elevated border border-white/5 flex flex-col sm:flex-row justify-between items-center gap-4">
             <div className="text-sm font-medium text-text-muted">Automated Escalation</div>
             <div className="text-lg font-medium text-white tracking-tight">{escalation}</div>

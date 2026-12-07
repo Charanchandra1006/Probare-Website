@@ -44,7 +44,6 @@ export function Download() {
           Get {siteConfig.productName} for Windows.
         </h2>
 
-        {/* Primary Action */}
         <div className="max-w-md mx-auto mb-10">
           <a
             href={siteConfig.downloadUrl}
@@ -80,7 +79,6 @@ export function Download() {
           )}
         </div>
 
-        {/* Meta Row */}
         {siteConfig.fileSizeMB && siteConfig.releaseDate && (
           <div className="flex flex-wrap justify-center items-center gap-4 text-sm text-text-muted font-medium mb-12">
             <span className="flex items-center gap-1.5 px-2 py-0.5 rounded-full border border-white/10 bg-white/5 text-white">
@@ -96,9 +94,6 @@ export function Download() {
           </div>
         )}
 
-        {/* Checksum & Install Details removed per user request */}
-
-        {/* Steps */}
         <div className="max-w-3xl mx-auto flex flex-col md:flex-row justify-between gap-8 text-left border-t border-white/5 pt-12">
           <div className="flex-1 flex gap-4 items-start">
             <div className="w-8 h-8 rounded-full border border-white/20 text-white text-xs font-medium flex items-center justify-center shrink-0">1</div>
