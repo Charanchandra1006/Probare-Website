@@ -1,34 +1,41 @@
 import { useState } from 'react';
-import { User, ShieldCheck, BarChart3, Settings } from 'lucide-react';
+import { User, SearchCheck, ShieldCheck, Scale, Settings } from 'lucide-react';
 
 const roles = [
   {
-    id: 'operator',
-    name: 'Operator',
+    id: 'frontline',
+    name: 'Frontline Employee',
     icon: <User size={20} />,
-    desc: 'Can log errors, attach evidence, and view cases in their department.',
-    ui: ['Log Error Button Active', 'Department View Only']
+    desc: 'Views assigned, created, and team-scoped events (enforced at the data-scope query level), submits Right-of-Reply rebuttals, and attaches evidence.',
+    ui: ['My Work & Team-Scoped Events', 'Right-of-Reply Rebuttal & Evidence Upload']
   },
   {
-    id: 'lead',
-    name: 'Team Lead',
-    icon: <ShieldCheck size={20} />,
-    desc: 'Can review errors, assign severity, and request rebuttals.',
-    ui: ['Review Queue Active', 'Severity Assignment Unlocked']
+    id: 'auditor',
+    name: 'QA Auditor',
+    icon: <SearchCheck size={20} />,
+    desc: 'Logs quality events with AI Auto-Classify, reviews rebuttals, performs 5-Whys and 6M Fishbone RCA, consults the SOP Advisor, and submits blind calibration scores.',
+    ui: ['Fast Error Logging + AI Auto-Classify', '5-Whys / Fishbone RCA & Blind Calibration']
   },
   {
     id: 'manager',
     name: 'QA Manager',
-    icon: <BarChart3 size={20} />,
-    desc: 'Can arbitrate disputes, enforce SLAs, and view cross-department analytics.',
-    ui: ['Analytics Dashboard', 'Global Dispute Arbitration']
+    icon: <ShieldCheck size={20} />,
+    desc: 'Arbitrates escalated disputes, conducts 30-day Effectiveness Reviews, approves case closure, manages project SOPs, and monitors Quality Intelligence.',
+    ui: ['Dispute Arbitration & Closure Approval', '30-Day Effectiveness Review & SOP Library']
+  },
+  {
+    id: 'governance',
+    name: 'Quality Governance',
+    icon: <Scale size={20} />,
+    desc: 'Oversees cross-team compliance, arbitrates escalations, leads calibration alignment, exports audit packages, and holds reopen authority on closed events.',
+    ui: ['Cross-Team Compliance & Audit Exports', 'Calibration Alignment & Closed-Case Reopen Authority']
   },
   {
     id: 'admin',
-    name: 'System Admin',
+    name: 'System Administrator',
     icon: <Settings size={20} />,
-    desc: 'Configures SLA timers, data scopes, and integration endpoints.',
-    ui: ['System Config Hub', 'Integration Settings']
+    desc: 'Full control across all 13 modules: creates projects, configures custom taxonomies and SLA policies, assigns RBAC roles, and controls AI flags and daily call caps.',
+    ui: ['Project & SLA Policy Configuration', 'RBAC, SOP RAG Libraries & AI Guardrails']
   }
 ];
 
@@ -42,29 +49,30 @@ export function Roles() {
       <div className="max-w-[1200px] mx-auto px-5 sm:px-10 relative z-10">
         
         <div className="text-center mb-16">
-          <h2 className="text-white mb-6">Strict, server-enforced roles.</h2>
+          <h2 className="text-white mb-6">Five server-enforced roles.</h2>
           <p className="text-xl text-text-muted font-medium max-w-2xl mx-auto">
-            Access is zero-trust by default. Your role determines what you can see, and your data scope determines who you can see.
+            Access is zero-trust by default. Your role determines what actions you can take, and your data scope strictly enforces which records you can see.
           </p>
         </div>
 
         <div className="flex flex-col md:flex-row gap-12">
-          <div className="md:w-1/3 flex flex-col gap-4">
+          <div className="md:w-5/12 flex flex-col gap-3">
             {roles.map(role => (
               <button
+                type="button"
                 key={role.id}
                 onClick={() => setActiveRole(role.id)}
-                className={`text-left p-6 rounded-2xl transition-all duration-300 flex items-start gap-4 border ${
+                className={`text-left p-5 rounded-2xl transition-all duration-300 flex items-start gap-4 border ${
                   activeRole === role.id 
                     ? 'glass border-white/20' 
                     : 'border-transparent hover:border-white/5 hover:bg-white/5 text-text-muted'
                 }`}
               >
-                <div className={`mt-1 ${activeRole === role.id ? 'text-white' : 'text-text-muted'}`}>
+                <div className={`mt-1 shrink-0 ${activeRole === role.id ? 'text-white' : 'text-text-muted'}`}>
                   {role.icon}
                 </div>
                 <div>
-                  <div className={`font-display font-medium text-xl mb-2 tracking-tight ${activeRole === role.id ? 'text-white' : ''}`}>
+                  <div className={`font-display font-medium text-lg mb-1 tracking-tight ${activeRole === role.id ? 'text-white' : ''}`}>
                     {role.name}
                   </div>
                   <div className="text-sm font-medium leading-relaxed opacity-80">{role.desc}</div>
@@ -73,16 +81,16 @@ export function Roles() {
             ))}
           </div>
 
-          <div className="md:w-2/3 glass rounded-2xl p-8 sm:p-12 flex flex-col justify-center min-h-[400px]">
+          <div className="md:w-7/12 glass rounded-2xl p-8 sm:p-12 flex flex-col justify-center min-h-[400px] relative">
             {roles.map(role => (
               <div 
                 key={role.id} 
-                className={`transition-all duration-500 absolute w-full h-full left-0 top-0 p-8 sm:p-12 flex flex-col justify-center ${
-                  activeRole === role.id ? 'opacity-100 relative translate-y-0' : 'opacity-0 absolute translate-y-4 pointer-events-none'
+                className={`transition-all duration-500 w-full flex flex-col justify-center ${
+                  activeRole === role.id ? 'opacity-100 relative translate-y-0' : 'opacity-0 absolute inset-0 p-8 sm:p-12 translate-y-4 pointer-events-none'
                 }`}
               >
                 <div className="text-xs font-medium text-text-muted tracking-widest uppercase mb-8 border-b border-white/5 pb-4">
-                  Simulated Workspace Access
+                  Server-Enforced Permissions &middot; {role.name}
                 </div>
                 
                 <div className="space-y-6">
@@ -96,13 +104,12 @@ export function Roles() {
                   ))}
                   <div className="flex items-center gap-4 opacity-30 pt-6">
                     <div className="w-6 h-6 rounded-full border border-dashed border-white/20 flex items-center justify-center shrink-0" />
-                    <div className="text-lg font-medium text-white/50 tracking-tight line-through">Unauthorized Actions Hidden</div>
+                    <div className="text-lg font-medium text-white/50 tracking-tight line-through">Out-of-Scope Actions Blocked</div>
                   </div>
                 </div>
               </div>
             ))}
           </div>
-
         </div>
       </div>
     </section>
