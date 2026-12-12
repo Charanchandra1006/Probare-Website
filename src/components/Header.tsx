@@ -39,7 +39,7 @@ export function Header() {
           )}
         </div>
 
-        <nav className="hidden md:flex items-center gap-8">
+        <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-8">
           <a href="#how-it-works" className="text-sm font-medium text-text-muted hover:text-white transition-colors">How it works</a>
           <a href="#offline" className="text-sm font-medium text-text-muted hover:text-white transition-colors">Offline</a>
           <a href="#security" className="text-sm font-medium text-text-muted hover:text-white transition-colors">Security</a>
@@ -54,6 +54,9 @@ export function Header() {
             Download
           </a>
           <button 
+            type="button"
+            aria-label="Open navigation menu"
+            aria-expanded={menuOpen}
             className="md:hidden text-text-muted hover:text-white transition-colors p-1"
             onClick={() => setMenuOpen(true)}
           >
@@ -67,13 +70,15 @@ export function Header() {
           <div className="flex justify-between items-center mb-12">
             <span className="text-xl font-display font-medium text-white">{siteConfig.productName}</span>
             <button 
+              type="button"
+              aria-label="Close navigation menu"
               className="text-text-muted hover:text-white transition-colors p-1"
               onClick={() => setMenuOpen(false)}
             >
               <X size={24} />
             </button>
           </div>
-          <nav className="flex flex-col gap-6 text-2xl font-display font-medium tracking-tight">
+          <nav aria-label="Mobile navigation" className="flex flex-col gap-6 text-2xl font-display font-medium tracking-tight">
             <a href="#how-it-works" onClick={() => setMenuOpen(false)} className="text-white hover:text-text-muted transition-colors">How it works</a>
             <a href="#offline" onClick={() => setMenuOpen(false)} className="text-white hover:text-text-muted transition-colors">Offline</a>
             <a href="#security" onClick={() => setMenuOpen(false)} className="text-white hover:text-text-muted transition-colors">Security</a>

@@ -37,7 +37,7 @@ const faqs = [
   },
   {
     q: 'Can I use it on Mac or a phone?',
-    a: `${siteConfig.productName} is currently a Windows desktop application. Mac and mobile versions are not available.`
+    a: `Yes, via the ${siteConfig.productName} web application at ${siteConfig.webAppUrl} in any modern browser on Windows, Mac, or mobile. The native offline-first desktop installer is currently Windows-only.`
   },
   {
     q: 'What if the installer is blocked by my IT policy?',
