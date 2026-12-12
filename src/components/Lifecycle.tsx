@@ -28,7 +28,7 @@ export function Lifecycle() {
   }, []);
 
   return (
-    <section className="relative border-t border-white/5" ref={containerRef}>
+    <section id="how-it-works" className="relative border-t border-white/5" ref={containerRef}>
       <div className="max-w-[1200px] mx-auto px-5 sm:px-10 flex flex-col md:flex-row relative">
         
         <div className="md:w-1/2 md:sticky md:top-0 h-auto md:h-screen pt-24 pb-12 flex flex-col justify-center">
