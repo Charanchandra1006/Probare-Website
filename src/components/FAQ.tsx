@@ -5,47 +5,47 @@ import { siteConfig } from '../../site.config';
 const faqs = [
   {
     q: `Do I need internet to use ${siteConfig.productName}?`,
-    a: `Partially. You can view cached cases, create new errors, attach evidence, and draft rebuttals while entirely offline. Email and Teams notifications, AI suggestions, and cross-team analytics require an active connection and will wait until you are back online.`
+    a: `Sign-in session caching works offline for up to 3 days on Windows Desktop, and the backend sync engine supports server-wins conflict resolution. Full offline UI queuing for error creation and evidence attachments is currently in active testing; live sync, the AI SOP & CAPA Advisor, Email/Teams alerts, and analytics require an internet connection.`
   },
   {
     q: 'What happens to my offline work when I reconnect?',
-    a: `It synchronizes automatically in the background. If you made decisions offline (like accepting a rebuttal), they take effect immediately upon sync. All data is sent safely in the order you saved it.`
+    a: `The sync engine reconciles cached changes in sequence upon reconnection. Live web edits also use optimistic concurrency control to prevent silent overwrites.`
   },
   {
     q: 'Who can see my cases?',
-    a: 'What you can see is defined by your data scope, and what you can do is defined by your role. Both are enforced strictly on the server. If a case is outside your assigned scope (e.g. another department), you cannot access it even if you have the direct link.'
+    a: 'What you can see is enforced at the database query level by your data scope, and what you can do is enforced server-side by your role (Frontline Employee, QA Auditor, QA Manager, Quality Governance, or System Administrator).'
   },
   {
     q: 'Is my data safe on my computer?',
-    a: `Yes. All local data cached by ${siteConfig.productName} is encrypted and stored safely. Sign-in credentials are held securely by the Windows credential vault.`
+    a: `Yes. Cached authentication tokens on Windows Desktop are encrypted via Electron's safeStorage API (backed by Windows DPAPI) for up to 3 days. Sign-in sessions are managed securely via Clerk JWTs.`
   },
   {
     q: 'What if two people edit the same case?',
-    a: `If an edit collision occurs (e.g. two people try to update the same field while offline), the server's record wins and is preserved. Your version is kept in the sync history so you don't lose your work.`
+    a: `On sync conflicts, the server's state wins on workflow-critical fields (status, severity, SLA deadline, owner) while the conflicting local payload is preserved in the sync history log. Live web edits return a version conflict alert rather than overwriting another user's changes.`
   },
   {
     q: `Does ${siteConfig.productName} need AI to work?`,
-    a: `No. ${siteConfig.productName} is fully functional without any AI suggestions. AI is an optional assistant to help categorize and analyze, but it never makes decisions or blocks your workflow.`
+    a: `No. ${siteConfig.productName} is 100% functional without AI—Natural-Language Search falls back to a deterministic rule parser, and manual RCA and CAPA workflows never depend on AI. When enabled by your admin, live AI runs via Google Gemini 2.5 Flash through the backend API without exposing keys to the client.`
   },
   {
     q: 'How do I sign in?',
-    a: `You sign in with your ${siteConfig.productName} account using a secure sign-in process. Ask the person who shared the application with you for account details.`
+    a: `You sign in with your ${siteConfig.productName} account via Clerk SSO (or configured Microsoft Entra ID). Ask your workspace administrator for access details.`
   },
   {
     q: 'How do I update?',
-    a: `To get a newer version, download the latest installer from this page and run it.`
+    a: `To get a newer desktop version, download the latest installer from this page and run it. The web version updates automatically.`
   },
   {
     q: 'Can I use it on Mac or a phone?',
-    a: `Yes, via the ${siteConfig.productName} web application at ${siteConfig.webAppUrl} in any modern browser on Windows, Mac, or mobile. The native offline-first desktop installer is currently Windows-only.`
+    a: `Yes, via the ${siteConfig.productName} web application at ${siteConfig.webAppUrl} in any modern browser on Windows, Mac, or mobile. The native Windows desktop installer is Windows 64-bit only.`
   },
   {
     q: 'What if the installer is blocked by my IT policy?',
-    a: `If Windows blocks the installer, contact your system administrator.`
+    a: `The current testing installer is unsigned, so Windows SmartScreen or IT policies may prompt a warning. Contact your system administrator if installation is restricted.`
   },
   {
     q: `Is ${siteConfig.productName} finished?`,
-    a: `No, ${siteConfig.productName} is currently in its testing phase. Features and behavior may change before the final release.`
+    a: `${siteConfig.productName} is currently in its testing phase (v${siteConfig.version}). Features and behavior may evolve before general release.`
   }
 ];
 

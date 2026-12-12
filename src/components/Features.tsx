@@ -17,9 +17,9 @@ export function Trio() {
             <div className="p-3 bg-white/10 rounded-xl border border-white/10 mb-6">
               <Network size={24} className="text-white" />
             </div>
-            <div className="text-xl font-display font-medium text-white mb-3 tracking-tight">Cross-Department</div>
+            <div className="text-xl font-display font-medium text-white mb-3 tracking-tight">Project &amp; Team Routing</div>
             <div className="text-text-muted font-medium leading-relaxed">
-              When a defect is found on the line, the notification routes automatically to the supplying department based on the BOM.
+              Findings route automatically by Project, Team, Process Area, and Notification Rules—delivering targeted alerts directly to the evaluated employee.
             </div>
           </div>
           
@@ -29,7 +29,7 @@ export function Trio() {
             </div>
             <div className="text-xl font-display font-medium text-white mb-3 tracking-tight">Smart Notifications</div>
             <div className="text-text-muted font-medium leading-relaxed">
-              Email and Teams integrations alert you only when action is required, preventing alert fatigue.
+              Dual-transport Email (Resend + SMTP) and optional Microsoft Teams alerts notify teams only when action is required, respecting user preferences.
             </div>
           </div>
         </div>
@@ -63,10 +63,10 @@ export function AIAssist() {
         <div className="md:w-1/2">
           <h2 className="text-white mb-6">Assists, never blocks.</h2>
           <p className="text-xl text-text-muted font-medium mb-6">
-            Probare’s AI runs locally on your dataset to suggest categorizations and surface historical patterns. 
+            Powered by Google Gemini 2.5 Flash through secure backend APIs (with zero client-side keys). Probare accelerates logging with AI Auto-Classification, Natural-Language Search, and the Project-Scoped SOP &amp; CAPA Advisor with exact page and section citations.
           </p>
           <p className="text-xl text-text-muted font-medium">
-            It acts as a smart assistant to speed up logging, but the human always makes the final call. Fully optional.
+            100% optional and controlled by admin feature flags and daily call caps—with deterministic rule fallbacks whenever AI is turned off.
           </p>
         </div>
 
@@ -83,12 +83,12 @@ export function Insight() {
         <div className="md:w-1/2">
           <h2 className="text-white mb-6">See the whole board.</h2>
           <p className="text-xl text-text-muted font-medium mb-6">
-            Managers get a bird's-eye view of quality trends across all departments. Spot bottlenecks before they become critical failures.
+            Managers and Quality Governance get real-time Quality Intelligence across teams, process areas, and blind calibration sessions—spotting bottlenecks before SLAs breach.
           </p>
           <ul className="space-y-4 text-white font-medium">
-            <li className="flex items-center gap-3"><Check size={20} className="text-text-muted" /> Real-time SLA breach tracking</li>
-            <li className="flex items-center gap-3"><Check size={20} className="text-text-muted" /> Cost-of-poor-quality metrics</li>
-            <li className="flex items-center gap-3"><Check size={20} className="text-text-muted" /> Departmental dispute rates</li>
+            <li className="flex items-center gap-3"><Check size={20} className="text-text-muted" /> Real-time SLA compliance &amp; First-Time-Right (FTR %) tracking</li>
+            <li className="flex items-center gap-3"><Check size={20} className="text-text-muted" /> Team &times; Process defect heatmaps &amp; coaching radar</li>
+            <li className="flex items-center gap-3"><Check size={20} className="text-text-muted" /> Rebuttal overturn rates &amp; SOP clarity gap index</li>
           </ul>
         </div>
 
@@ -133,7 +133,7 @@ export function Trust() {
           Immutable audit trails.
         </h2>
         <p className="text-xl text-text-muted font-medium mb-16 max-w-2xl mx-auto">
-          Every action is cryptographically signed and logged. The record cannot be altered, ensuring full compliance with ISO and FDA standards without exposing raw complex data to your users.
+          Every workflow action is recorded in an append-only AuditEvent ledger with actor, timestamp, and field-level diffs. Evidence files are verified via SHA-256 checksums and anti-spoofing checks in private storage with short-lived signed URLs, enforcing ISO 9001 and Six Sigma workflows.
         </p>
 
         <div className="max-w-xl mx-auto text-left">
@@ -142,14 +142,14 @@ export function Trust() {
               <FileCheck2 size={24} className="text-white" />
             </div>
             <div>
-              <div className="text-white font-medium text-lg mb-1 tracking-tight">Record Sealed & Verified</div>
+              <div className="text-white font-medium text-lg mb-1 tracking-tight">Immutable Audit Trail</div>
               <div className="text-text-muted text-sm font-medium">
-                Cryptographically locked at 08:14 UTC.
+                Version-locked &amp; traceable &middot; Evidence verified via SHA-256 &middot; Private Signed URLs
               </div>
             </div>
-            <div className="ml-auto flex items-center gap-2">
+            <div className="ml-auto flex items-center gap-2 shrink-0">
               <div className="w-2 h-2 rounded-full bg-green-400 shadow-[0_0_10px_rgba(74,222,128,0.5)]" />
-              <span className="text-xs font-bold tracking-widest uppercase text-white/50">Valid</span>
+              <span className="text-xs font-bold tracking-widest uppercase text-white/50">Verified</span>
             </div>
           </div>
         </div>
