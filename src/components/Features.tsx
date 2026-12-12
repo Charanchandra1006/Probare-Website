@@ -46,21 +46,16 @@ export function AIAssist() {
       <div className="max-w-[1200px] mx-auto px-5 sm:px-10 flex flex-col md:flex-row items-center gap-16 relative z-10">
         
         <div className="md:w-1/2 w-full">
-          <div className="glass rounded-2xl p-8 sm:p-12 border border-white/10">
-            <div className="text-xs font-medium text-text-muted tracking-widest uppercase mb-8 border-b border-white/5 pb-4">
-              AI Categorization Suggestion
-            </div>
-            <div className="space-y-6">
-              <div className="p-4 bg-white/5 rounded-xl border border-white/10 relative">
-                <div className="absolute -left-1.5 top-1/2 -translate-y-1/2 w-3 h-3 bg-white rounded-full shadow-glow" />
-                <div className="text-white font-medium mb-1">Suggested Root Cause: Calibration Drift</div>
-                <div className="text-sm text-text-muted">Confidence: 94% based on similar cases in Q3.</div>
-              </div>
-              <div className="p-4 bg-transparent rounded-xl border border-white/5 relative">
-                <div className="absolute -left-1.5 top-1/2 -translate-y-1/2 w-3 h-3 bg-transparent border-2 border-white/20 rounded-full" />
-                <div className="text-white/50 font-medium mb-1">Suggested Root Cause: Operator Error</div>
-                <div className="text-sm text-white/30">Confidence: 12%</div>
-              </div>
+          <div className="glass rounded-2xl p-2.5 border border-white/10 shadow-2xl">
+            <div className="rounded-xl overflow-hidden border border-white/10 bg-[#FAF9F6]">
+              <img
+                src="/screenshots/log-error-modal.webp"
+                alt="Probare Log Quality Error Finding modal showing fast entry mode under 60 seconds, AI auto-classify, severity calculator, and evidence attachments"
+                width={406}
+                height={398}
+                loading="lazy"
+                className="w-full h-auto block select-none brightness-[0.97]"
+              />
             </div>
           </div>
         </div>
