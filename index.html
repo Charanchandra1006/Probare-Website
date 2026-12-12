@@ -3,19 +3,149 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Quality Control, Zero Compromise. Probare keeps every case on the clock, on the record, and on the way to a real fix." />
+    <title>Probare | Quality Control &amp; Error Management Software</title>
+    <meta name="description" content="Probare keeps every quality error on the clock, on the record, and on the way to a real fix. Offline-ready Windows desktop app and web workspace with immutable audit trails and automated SLA tracking." />
+    <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#030303" />
-    <link rel="icon" href="data:image/svg+xml,<svg viewBox='0 0 100 100' fill='none' xmlns='http://www.w3.org/2000/svg'><defs><linearGradient id='g' x1='0.1' y1='0' x2='0.9' y2='1'><stop offset='0' stop-color='%232dd4bf'/><stop offset='1' stop-color='%230ea5e9'/></linearGradient></defs><path d='M25 90 V 45 C25 15 45 10 65 10 C90 10 95 30 95 45 C95 70 80 80 60 80 C45 80 40 70 40 70' stroke='url(%23g)' stroke-width='18' stroke-linecap='round'/><path d='M45 45 L 55 55 L 75 30' stroke='%232dd4bf' stroke-width='10' stroke-linecap='round' stroke-linejoin='round'/></svg>">
-    
+    <link rel="canonical" href="https://probare-website.vercel.app/" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Probare | Quality Control, Zero Compromise." />
-    <meta property="og:description" content="Probare keeps every quality error on the clock, on the record, and on the way to a real fix. Immutable audit trails. 100% offline ready." />
-    
+    <meta property="og:site_name" content="Probare" />
+    <meta property="og:url" content="https://probare-website.vercel.app/" />
+    <meta property="og:title" content="Probare | Quality Control &amp; Error Management Software" />
+    <meta property="og:description" content="Every quality error, from first flag to lasting fix. Offline-ready Windows desktop client and live browser app with automated SLA tracking and immutable audit trails." />
+    <meta property="og:image" content="https://probare-website.vercel.app/og-image.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:alt" content="Probare - Quality Control, Zero Compromise." />
+
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Probare | Quality Control, Zero Compromise." />
-    <meta name="twitter:description" content="Probare keeps every quality error on the clock, on the record, and on the way to a real fix. Immutable audit trails. 100% offline ready." />
-    
-    <title>Probare | Quality Control, Zero Compromise.</title>
+    <meta name="twitter:title" content="Probare | Quality Control &amp; Error Management Software" />
+    <meta name="twitter:description" content="Every quality error, from first flag to lasting fix. Offline-ready Windows desktop client and live browser app with automated SLA tracking and immutable audit trails." />
+    <meta name="twitter:image" content="https://probare-website.vercel.app/og-image.jpg" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "name": "Probare",
+            "url": "https://probare-website.vercel.app/"
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "Probare",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Windows 64-bit, Web Browser",
+            "softwareVersion": "1.0.2",
+            "url": "https://probare.vercel.app/",
+            "downloadUrl": "https://github.com/AnumitaChoubey/Probare/releases/download/v1.0.2/QEMS.Desktop.Setup.0.0.0.exe",
+            "description": "Quality error management software that keeps every case on the clock, on the record, and on the way to a lasting fix with offline sync, automated SLAs, and immutable audit trails.",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Do I need internet to use Probare?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Partially. You can view cached cases, create new errors, attach evidence, and draft rebuttals while entirely offline. Email and Teams notifications, AI suggestions, and cross-team analytics require an active connection and will wait until you are back online."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What happens to my offline work when I reconnect?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "It synchronizes automatically in the background. If you made decisions offline (like accepting a rebuttal), they take effect immediately upon sync. All data is sent safely in the order you saved it."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Who can see my cases?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "What you can see is defined by your data scope, and what you can do is defined by your role. Both are enforced strictly on the server. If a case is outside your assigned scope (e.g. another department), you cannot access it even if you have the direct link."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is my data safe on my computer?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. All local data cached by Probare is encrypted and stored safely. Sign-in credentials are held securely by the Windows credential vault."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What if two people edit the same case?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "If an edit collision occurs (e.g. two people try to update the same field while offline), the server's record wins and is preserved. Your version is kept in the sync history so you don't lose your work."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does Probare need AI to work?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Probare is fully functional without any AI suggestions. AI is an optional assistant to help categorize and analyze, but it never makes decisions or blocks your workflow."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I sign in?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "You sign in with your Probare account using a secure sign-in process. Ask the person who shared the application with you for account details."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I update?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "To get a newer version, download the latest installer from this page and run it."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I use it on Mac or a phone?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes, via the Probare web application at https://probare.vercel.app/ in any modern browser on Windows, Mac, or mobile. The native offline-first desktop installer is currently Windows-only."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What if the installer is blocked by my IT policy?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "If Windows blocks the installer, contact your system administrator."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is Probare finished?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No, Probare is currently in its testing phase. Features and behavior may change before the final release."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
