@@ -38,13 +38,13 @@ export function Problem() {
                 <Target size={80} />
               </div>
               <h3 className="text-white mb-3 relative z-10">The Probare Way</h3>
-              <p className="text-text-muted mb-6 max-w-md relative z-10">Errors are logged in 60 seconds, bound by SLAs, disputed on the record, and tied to corrective actions.</p>
+              <p className="text-text-muted mb-6 max-w-md relative z-10">Errors are logged in 60 seconds, bound by severity-based SLAs, disputed on the record, and tied to corrective actions.</p>
               
               <div className="space-y-4 relative z-10">
                 <div className="h-px w-full bg-white/5" />
                 <div className="flex items-center gap-4 text-white">
                   <Clock size={18} />
-                  <span className="text-sm font-medium">Average resolution: 48 hours</span>
+                  <span className="text-sm font-medium">SLA-enforced timelines (4h–168h by severity)</span>
                 </div>
               </div>
             </div>

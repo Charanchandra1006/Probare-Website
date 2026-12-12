@@ -1,10 +1,26 @@
 import { useRef, useEffect, useState } from 'react';
 
 const steps = [
-  { id: 'flag', title: '1. Flag', desc: 'Any user can log an error in 60 seconds.' },
-  { id: 'review', title: '2. Review', desc: 'Team Leads review and accept or dispute.' },
-  { id: 'rebuttal', title: '3. Rebuttal', desc: 'QA Managers arbitrate disputes.' },
-  { id: 'fix', title: '4. Fix', desc: 'Root cause identified, CAPA applied.' }
+  {
+    id: 'flag',
+    title: '1. Flag & Classify',
+    desc: 'Authorized users log an error in 60 seconds with AI auto-classification, SHA-256 verified evidence, and targeted employee notifications.'
+  },
+  {
+    id: 'dispute',
+    title: '2. Dispute & Arbitrate',
+    desc: 'Frontline employees submit a formal Right-of-Reply with evidence; QA Auditors and QA Managers issue documented arbitration rulings.'
+  },
+  {
+    id: 'rca',
+    title: '3. Grounded RCA & CAPA',
+    desc: 'Run 5-Whys and 6M Fishbone root cause analysis or apply SOP-grounded CAPA plans with owners, due dates, and verification methods.'
+  },
+  {
+    id: 'close',
+    title: '4. Effectiveness & Close',
+    desc: 'QA Managers and Quality Governance verify 30-day before-vs-after error and recurrence rates before approving final closure.'
+  }
 ];
 
 export function Lifecycle() {
@@ -37,8 +53,11 @@ export function Lifecycle() {
               {activeIndex + 1}
             </div>
             
+            <div className="text-xs font-medium text-accent tracking-widest uppercase mb-2">
+              8-Stage ISO 9001 &amp; Six Sigma Lifecycle
+            </div>
             <div className="text-sm font-medium text-text-muted mb-8 tracking-widest uppercase">
-              Current Stage: <span className="text-white">{steps[activeIndex].title}</span>
+              Current Phase: <span className="text-white">{steps[activeIndex].title}</span>
             </div>
             
             <div className="space-y-4 relative z-10">

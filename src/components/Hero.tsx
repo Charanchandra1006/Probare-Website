@@ -1,21 +1,25 @@
 import { useEffect, useState } from "react";
 import { siteConfig } from "../../site.config";
-import { Loader2, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+
+type HeroStage = "connected" | "logged" | "verified" | "grounded" | "sla";
 
 export function Hero() {
-  const [stage, setStage] = useState<
-    "offline" | "attaching" | "syncing" | "synced"
-  >("offline");
+  const [stage, setStage] = useState<HeroStage>("connected");
 
   useEffect(() => {
-    const cycle = () => {
-      setStage("offline");
-      setTimeout(() => setStage("attaching"), 2000);
-      setTimeout(() => setStage("syncing"), 3500);
-      setTimeout(() => setStage("synced"), 5000);
-    };
-    cycle();
-    const interval = setInterval(cycle, 8000);
+    const stages: HeroStage[] = [
+      "connected",
+      "logged",
+      "verified",
+      "grounded",
+      "sla",
+    ];
+    let idx = 0;
+    const interval = setInterval(() => {
+      idx = (idx + 1) % stages.length;
+      setStage(stages[idx]);
+    }, 2200);
     return () => clearInterval(interval);
   }, []);
 
@@ -61,26 +65,30 @@ export function Hero() {
                 </div>
 
                 <div
-                  className={`px-3.5 py-1 rounded-full border text-[11px] font-semibold uppercase tracking-widest transition-all duration-700 flex items-center gap-2 shrink-0 ${
-                    stage === "offline"
-                      ? "border-white/10 text-text-muted bg-surface"
-                      : stage === "attaching"
-                        ? "border-white/20 text-white bg-surface"
-                        : stage === "syncing"
-                          ? "border-white/40 text-white shadow-glow bg-white/5"
-                          : "border-accent/30 text-accent bg-accent/10"
+                  className={`px-3.5 py-1 rounded-full border text-[11px] font-semibold uppercase tracking-widest transition-all duration-500 flex items-center gap-2 shrink-0 ${
+                    stage === "connected"
+                      ? "border-accent/30 text-accent bg-accent/10"
+                      : stage === "logged"
+                        ? "border-white/20 text-white bg-white/5"
+                        : stage === "verified"
+                          ? "border-accent/30 text-accent bg-accent/10"
+                          : stage === "grounded"
+                            ? "border-white/25 text-white bg-white/10"
+                            : "border-white/20 text-white bg-surface"
                   }`}
                 >
-                  {stage === "syncing" && (
-                    <Loader2 size={12} className="animate-spin" />
+                  {stage === "connected" && (
+                    <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
                   )}
-                  {stage === "offline"
-                    ? "Offline"
-                    : stage === "attaching"
-                      ? "Evidence Attached"
-                      : stage === "syncing"
-                        ? "Syncing..."
-                        : "Synchronized"}
+                  {stage === "connected"
+                    ? "Connected · 42ms"
+                    : stage === "logged"
+                      ? "Logged (QE-10025)"
+                      : stage === "verified"
+                        ? "Evidence Verified (SHA-256)"
+                        : stage === "grounded"
+                          ? "SOP Advisor Grounded"
+                          : "SLA Active"}
                 </div>
               </div>
 
