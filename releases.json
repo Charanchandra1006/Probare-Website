@@ -1,8 +1,19 @@
 [
   {
-    "version": "1.0.0",
-    "date": "Sep 24, 2026",
+    "version": "1.0.2",
+    "date": "Dec 4, 2026",
     "stage": "Testing",
-    "summary": "First testing release."
+    "summary": "Live Command Center CAPA telemetry, real-time backend health and latency status bar, local IPC persistence wiring, API rate limiting, targeted notification delivery, and RCA stability fixes."
+  },
+  {
+    "version": "1.0.1",
+    "date": "Dec 2026",
+    "stage": "Testing",
+    "summary": "Multi-criteria 10-parameter Quality Event filtering, Natural-Language Error Search, and Project-Scoped SOP & CAPA Advisor (RAG + AI) with role-restricted SOP management."
+  },
+  {
+    "version": "1.0.0",
+    "date": "Testing",
+    "summary": "Initial full-stack cloud and Windows desktop release featuring the 8-stage closed-loop QA lifecycle, severity-based SLA engine, Clerk SSO, and immutable audit ledger."
   }
 ]
